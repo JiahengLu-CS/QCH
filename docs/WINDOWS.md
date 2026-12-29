@@ -4,7 +4,7 @@ Extract the new ZIP independently into your QCH5C working directory. Do not over
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-& $py -m pip install --no-deps --force-reinstall .\dist\qch_sdk-0.1.1-py3-none-any.whl
+& $py -m pip install --no-deps --force-reinstall .\dist\qch-0.1.1-py3-none-any.whl
 & $py -m qch --version
 & $py -m unittest discover -s tests -v
 ```

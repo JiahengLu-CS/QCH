@@ -6,19 +6,19 @@ QCH (Quantum Circuit Hub) is a local multi-model database for structural explora
 
 ## Installation
 
-Once the package is published on PyPI, install with `python -m pip install qch-sdk`. Until then, install the local wheel using the instructions below.
+Once the package is published on PyPI, install with `python -m pip install qch`. Until then, install the local wheel using the instructions below.
 
 Python 3.10 or later; SQLite 3.37+ recommended for existing STRICT databases. The read/query SDK uses only the Python standard library. From the extracted source tree:
 
 ```bash
-python -m pip install --no-deps dist/qch_sdk-0.1.1-py3-none-any.whl
+python -m pip install --no-deps dist/qch-0.1.1-py3-none-any.whl
 python -m qch --version
 ```
 
 For importing OpenQASM 2 or Qiskit circuits, install the optional extra (requires internet access or a local dependency cache):
 
 ```bash
-python -m pip install "dist/qch_sdk-0.1.1-py3-none-any.whl[import]"
+python -m pip install "dist/qch-0.1.1-py3-none-any.whl[import]"
 ```
 
 The dependency is pinned to Qiskit 2.2.3. No server, Streamlit or external quantum hardware is required.

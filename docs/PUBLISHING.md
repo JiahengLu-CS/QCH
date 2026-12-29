@@ -1,6 +1,6 @@
 # Open-source release runbook
 
-QCH 0.1.1 uses Apache-2.0. The proposed distribution name is `qch-sdk` and the import is `qch`. Publishing requires the maintainers' account access and review of code ownership, attribution and rights for all included artifacts. No external MQT Bench dataset is included.
+QCH 0.1.1 uses Apache-2.0. The proposed distribution name is `qch` and the import is `qch`. Publishing requires the maintainers' account access and review of code ownership, attribution and rights for all included artifacts. No external MQT Bench dataset is included.
 
 ## 1. GitHub repository
 
@@ -42,7 +42,7 @@ Verify that the desired project name is still available and not reserved; a miss
 
 | Field | TestPyPI | PyPI |
 |---|---|---|
-| Project name | qch-sdk | qch-sdk |
+| Project name | qch | qch |
 | Owner | JiahengLu-CS | JiahengLu-CS |
 | Repository | QCH | QCH |
 | Workflow filename | publish.yml | publish.yml |
@@ -55,7 +55,7 @@ Configure GitHub repository environments named `testpypi` and `pypi` with deploy
 First select Actions > Publish QCH package > Run workflow > main, target testpypi, version 0.1.1. After success, test the core install in a new local virtual environment:
 
 ```bash
-python -m pip install --index-url https://test.pypi.org/simple/ --no-deps qch-sdk==0.1.1
+python -m pip install --index-url https://test.pypi.org/simple/ --no-deps qch==0.1.1
 python -m qch --version
 python -m qch sample sample.db
 python -m qch count sample.db --pattern GHZ_CHAIN --max-gates 3
@@ -64,7 +64,7 @@ python -m qch count sample.db --pattern GHZ_CHAIN --max-gates 3
 Check the published license, required Python version, rendered README and package files. If source or metadata needs correction after an upload, use a new version rather than overwriting a published filename. After the same source revision passes CI, rights review and TestPyPI installation, run the manual workflow again with target pypi and version 0.1.1. Compare git commit IDs to ensure the validated revision is published. Verify installation from the real index in a fresh environment.
 
 ```bash
-python -m pip install qch-sdk==0.1.1
+python -m pip install qch==0.1.1
 python -m qch --version
 ```
 

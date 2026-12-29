@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "qch-sdk"
+name = "qch"
 version = "0.1.1"
 description = "Local multi-model database SDK for quantum circuit search and analysis"
 readme = "README.md"

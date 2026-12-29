@@ -9,12 +9,12 @@ QCH integrates circuit resource metadata, explicit gate dependencies and OpenQAS
 Python 3.10+; use an existing local wheel until the package is published on PyPI.
 
 ```bash
-python -m pip install --no-deps dist/qch_sdk-0.1.1-py3-none-any.whl
+python -m pip install --no-deps dist/qch-0.1.1-py3-none-any.whl
 python -m qch sample sample.db
 python -m qch count sample.db --pattern GHZ_CHAIN --max-gates 3
 ```
 
-After successful public publication: `python -m pip install qch-sdk`. To import circuits, use the optional Qiskit extra `qch-sdk[import]`.
+After successful public publication: `python -m pip install qch`. To import circuits, use the optional Qiskit extra `qch[import]`.
 
 ```python
 from qch import QCH, pattern_query

@@ -1,6 +1,6 @@
 # QCH SDK 0.1.1 API contract
 
-All API names below are implemented in this version. Python 3.10+. Public imports from `qch`; do not depend on `qch.core`. The distribution name is `qch-sdk` (subject to successful PyPI registration). No public service or dataset distribution is required.
+All API names below are implemented in this version. Python 3.10+. Public imports from `qch`; do not depend on `qch.core`. The distribution name is `qch` (subject to successful PyPI registration). No public service or dataset distribution is required.
 
 | API | Result / contract |
 |---|---|
