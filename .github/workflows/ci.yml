@@ -1,0 +1,39 @@
+name: SDK tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.12']
+        importer: ['core', 'qiskit']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+        shell: bash
+      - name: Install wheel
+        shell: bash
+        env:
+          IMPORTER: ${{ matrix.importer }}
+        run: |
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          if [ "$IMPORTER" = qiskit ]; then
+            python -m pip install "${wheels[0]}[import]"
+            python -c "import qiskit; assert qiskit.__version__ == '2.2.3'"
+          else
+            python -m pip install --no-deps "${wheels[0]}"
+          fi
+      - run: python -m unittest discover -s tests -v
+      - run: python -m qch --version
+      - run: qch sample smoke.db
+      - run: qch benchmark smoke.db --pattern GHZ_CHAIN --repeats 2 --output report.json

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use QCH in your research, please cite this software release."
+title: "QCH: Quantum Circuit Hub"
+type: software
+authors:
+  - name: "QCH contributors"
+version: 0.1.1
+license: Apache-2.0
+repository-code: "https://github.com/JiahengLu-CS/QCH"

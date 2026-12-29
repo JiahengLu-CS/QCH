@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qch-sdk"
+version = "0.1.1"
+description = "Local multi-model database SDK for quantum circuit search and analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "QCH contributors"}]
+
+keywords = ["quantum computing", "quantum circuits", "database", "graph queries", "SQLite"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Repository = "https://github.com/JiahengLu-CS/QCH"
+Issues = "https://github.com/JiahengLu-CS/QCH/issues"
+Documentation = "https://jiahenglu-cs.github.io/QCH/"
+
+[project.scripts]
+qch = "qch.cli:main"
+
+[project.optional-dependencies]
+import = ["qiskit==2.2.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"qch.core" = ["schema.sql"]
+
+"qch" = ["data/constructed.db"]

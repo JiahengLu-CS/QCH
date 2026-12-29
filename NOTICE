@@ -1,0 +1,8 @@
+QCH — Quantum Circuit Hub
+Copyright 2026 the QCH contributors.
+
+This distribution includes a small synthetic quantum circuit example database
+and regression fixtures created for QCH. It does not redistribute MQT Bench
+circuits or the original research database.
+
+Qiskit is an optional dependency, distributed separately under its own terms.

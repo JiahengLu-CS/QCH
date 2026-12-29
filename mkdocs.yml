@@ -1,0 +1,14 @@
+site_name: QCH — Quantum Circuit Hub
+site_description: Quantum circuit database SDK
+repo_url: https://github.com/JiahengLu-CS/QCH
+repo_name: JiahengLu-CS/QCH
+site_url: https://jiahenglu-cs.github.io/QCH/
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - Python API: API.md
+  - Command line: CLI.md
+  - Validation: VALIDATION.md
+  - Windows setup: WINDOWS.md
+  - Release process: PUBLISHING.md
